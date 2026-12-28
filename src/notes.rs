@@ -267,18 +267,18 @@ pub(crate) fn effects(track: &Track, number: usize, notes: &mut [Played], log: &
     let mut next = 0;
     let mut latest: [Option<usize>; STRINGS] = [None; STRINGS];
     for space in &track.spaces {
-        for s in 0..track.open.len() {
-            let struck = space.notes[s] == MUTED || space.notes[s] >= FRET;
+        let cells = space.notes.iter().zip(&space.effects);
+        for (latest, (&note, &effect)) in latest.iter_mut().zip(cells).take(track.open.len()) {
+            let struck = note == MUTED || note >= FRET;
             if struck {
-                latest[s] = Some(next);
+                *latest = Some(next);
                 next += 1;
             }
-            let effect = space.effects[s];
             // "(" beside a stop is a leftover.
             if effect == 0 || (effect == b'(' && !struck) {
                 continue;
             }
-            let known = latest[s].is_some_and(|n| {
+            let known = latest.is_some_and(|n| {
                 let pair = if struck {
                     notes[n].before.map(|b| (b, n))
                 } else {
