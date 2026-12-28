@@ -1,0 +1,34 @@
+{
+  "interface": "3.3",
+  "id": "oxiguitar.tabit",
+  "name": "TabIt",
+  "version": "1.0.0",
+  "description": "Reads and writes TabIt files (.tbt).",
+  "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/mateusrdp/oxiguitar-tabit",
+  "manual": "https://mateusrdp.github.io/oxiguitar-tabit/",
+  "formats": [
+    {
+      "id": "tbt",
+      "name": "TabIt",
+      "extensions": ["tbt"],
+      "read": true,
+      "write": true,
+      "signatures": [
+        { "hex": "54425465" },
+        { "hex": "54425466" },
+        { "hex": "54425467" },
+        { "hex": "54425468" },
+        { "hex": "54425469" },
+        { "hex": "5442546a" },
+        { "hex": "5442546b" },
+        { "hex": "5442546e" },
+        { "hex": "5442546f" },
+        { "hex": "54425470" },
+        { "hex": "54425471" },
+        { "hex": "54425472" }
+      ]
+    }
+  ]
+}

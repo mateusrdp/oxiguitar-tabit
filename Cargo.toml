@@ -1,0 +1,70 @@
+# oxiguitar-tabit: the TabIt format plugin for OxiGuitar. One plugin file,
+# tabit.oxp, reading the files of every TabIt version anyone has described
+# (.tbt) and writing them as TabIt 2 does (docs/design.md).
+[package]
+name = "oxiguitar-tabit-plugin"
+description = "The OxiGuitar format plugin for TabIt files: reads and writes .tbt files."
+# 0.0.0 until the first release: the Release button makes it 0.1.0.
+version = "1.0.0"
+edition = "2024"
+# Rust from rustup, raised only when something needs it (CONTRIBUTING.md).
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+authors = ["Mateus Rocha de Paula", "The OxiGuitar contributors"]
+repository = "https://github.com/mateusrdp/oxiguitar-tabit"
+publish = false
+
+[lib]
+# An ordinary library for tests, and tabit.oxp when built with
+# `--features oxp --crate-type cdylib` (build-oxp.sh, oxiguitar-plugin-test).
+crate-type = ["lib"]
+
+[features]
+oxp = []
+
+[dependencies]
+# OxiGuitar's SDK and score model, from its repository at the tag of its
+# newest release (the plugin interface the manifests ask for). Nothing of
+# OxiGuitar's is on crates.io.
+# The reader reads into the core's model and converts it for the plugin interface.
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
+oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0", features = ["wire"] }
+# The order OxiGuitar plays bars in: TabIt has no endings or jumps, so a
+# song with them is written out in that order (docs/design.md).
+oxiguitar-play = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
+# No Rust library reads .tbt files, so the format is our own code; these do
+# its zlib streams, checksums and Windows-1252 texts.
+crc32fast = "1"
+encoding_rs = "0.8"
+flate2 = "1"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs): builds the .oxp file and checks it
+# through OxiGuitar's own plugin host.
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
+serde_json = "1"
+
+# Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
+# the two attributes it generates, and nowhere else.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+# Small files. Keep the default `panic = "unwind"`: a panic is then caught
+# and the plugin withdrawn instead of closing OxiGuitar.
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[workspace]
+# The fuzz target (nightly Rust, see fuzz/README.md) has a workspace and
+# lock file of its own.
+exclude = ["fuzz"]
