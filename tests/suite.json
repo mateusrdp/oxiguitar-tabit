@@ -1,5 +1,10 @@
 {
   "repository": "mateusrdp/oxiguitar-tabit",
-  "plugins": [],
-  "stages": []
+  "plugins": [
+    {"name": "tabit", "package": "oxiguitar-tabit-plugin", "library": "oxiguitar_tabit_plugin"}
+  ],
+  "corpus": {
+    "uses": true,
+    "through_core": {"extensions": ["tbt"], "write_as": ["tbt"], "readers": ["guitarpro"]}
+  }
 }
