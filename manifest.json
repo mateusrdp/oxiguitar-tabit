@@ -2,7 +2,7 @@
   "interface": "3.3",
   "id": "oxiguitar.tabit",
   "name": "TabIt",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Reads and writes TabIt files (.tbt).",
   "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
   "license": "GPL-3.0-or-later",

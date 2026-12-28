@@ -220,7 +220,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-tabit-fuzz"
-version = "0.0.0"
+version = "1.0.0"
 dependencies = [
  "libfuzzer-sys",
  "oxiguitar-tabit-plugin",
@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-tabit-plugin"
-version = "0.0.0"
+version = "1.0.0"
 dependencies = [
  "crc32fast",
  "encoding_rs",
