@@ -131,8 +131,8 @@ jobs:
           fi
           exit "$status"
       # Every feature on the manual's Features page names tests, and every
-      # test it names exists on this system (the full run, on a corpus and
-      # the newest core, is scripts/test-all.py).
+      # test it names exists on this system (docs/manual/src/testing.md; the
+      # full run, on a corpus and the newest core, is scripts/test-all.py).
       - name: Features page
         shell: bash
         env:
@@ -168,7 +168,7 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
           echo "$RESULTS"
-          # 'skipped' is fine: the Rust jobs wait for a Cargo.toml.
-          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then
-            exit 1
-          fi
+          # Only these two pass: a job that GitHub never gave a runner says
+          # 'abandoned', and must not count as tested. 'skipped' is fine: the
+          # Rust jobs wait for a Cargo.toml.
+          jq -e 'all(.[]; . == "success" or . == "skipped")' <<< "$RESULTS"
